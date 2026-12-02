@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://rzkgufpyzznyduhfgkoj.supabase.co">
+<title>NoesIA Pro · para padres</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F7F5FF; color: #1B1340; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+  header { background: #16112E; color: #fff; padding: 22px 16px 30px; border-radius: 0 0 28px 28px; }
+  header img { height: 40px; display: block; margin: 0 auto 14px; }
+  header h1 { margin: 0 auto 6px; max-width: 560px; font-size: 26px; line-height: 1.25; }
+  header p { margin: 0 auto; max-width: 560px; color: #D9D3F5; }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+  .tarjeta { background: #fff; border-radius: 20px; padding: 18px; margin: 0 0 16px; }
+  .tarjeta h2 { margin: 0 0 8px; font-size: 19px; }
+  ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+  .precio { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #ECE8FA; }
+  .precio:first-of-type { border-top: 0; }
+  .precio b { font-size: 18px; white-space: nowrap; } .precio small { color: #5B5675; display: block; }
+  .boton { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 16px; background: #6C4BF4; color: #fff; font-size: 17px; font-weight: 700; padding: 13px; text-align: center; text-decoration: none; margin-top: 12px; }
+  .boton[aria-disabled="true"] { background: #8E79E8; }
+  .nota { color: #5B5675; font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../correo/logo.png" alt="NoesIA">
+  <h1 id="titulo">NoesIA Pro</h1>
+  <p>NoesIA es una app de estudio para ESO y Bachillerato: le hace el plan hasta el examen, le explica el temario y le pone a prueba.</p>
+</header>
+<main>
+  <div class="tarjeta" id="cargando"><p>Cargando…</p></div>
+  <div class="tarjeta" id="caducado" hidden>
+    <h2>Este enlace ha caducado</h2>
+    <p>Los enlaces para padres duran 7 días. Pide a tu hijo o hija uno nuevo desde NoesIA: Ajustes → Planes → «Pídeselo a tus padres».</p>
+  </div>
+  <div id="contenido" hidden>
+    <div class="tarjeta">
+      <h2>Qué incluye Pro</h2>
+      <ul>
+        <li>Todas sus asignaturas, cada una con su plan hasta el examen.</li>
+        <li>Exámenes de práctica sin límite y sus puntos débiles.</li>
+        <li>Mover el horario cuando lo necesite.</li>
+        <li>Deberes con pistas (nunca le da la respuesta hecha).</li>
+        <li>Más ayuda del tutor.</li>
+      </ul>
+      <p class="nota">Lo que ya tiene gratis no cambia: lecciones, repasos, niveles y racha.</p>
+    </div>
+    <div class="tarjeta">
+      <h2>Precio</h2>
+      <div class="precio"><span>Pro anual<small id="al-mes"></small></span><b id="anual"></b></div>
+      <div class="precio"><span>Pro mensual</span><b id="mensual"></b></div>
+      <div class="precio"><span>Familia<small>Pro para hasta 4 hermanos o hermanas</small></span><b id="familia"></b></div>
+      <a class="boton" id="pagar" hidden rel="noopener"></a>
+      <span class="boton" id="pronto" role="button" aria-disabled="true">Muy pronto se podrá pagar aquí</span>
+      <p class="nota" id="condiciones"></p>
+    </div>
+    <p class="nota">Esta página no guarda cookies ni datos tuyos. Caduca en 7 días.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var URL_DATOS = 'https://rzkgufpyzznyduhfgkoj.supabase.co/functions/v1/padres';
+  var $ = function (id) { return document.getElementById(id); };
+  var euros = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  var caducado = function () { $('cargando').hidden = true; $('caducado').hidden = false; };
+  var t = new URLSearchParams(location.search).get('t') || '';
+  if (!/^[0-9a-f]{32}$/.test(t)) { caducado(); return; }
+  fetch(URL_DATOS + '?t=' + t).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.precios) { caducado(); return; }
+    var nombre = d.nombre || 'Tu hijo o hija';
+    $('titulo').textContent = nombre + ' quiere NoesIA Pro';
+    document.title = 'Pro para ' + nombre + ' · NoesIA';
+    var p = d.precios;
+    $('anual').textContent = euros(p.pro_anual) + '/año';
+    $('al-mes').textContent = euros(p.pro_anual / 12) + ' al mes';
+    $('mensual').textContent = euros(p.pro_mensual) + '/mes';
+    $('familia').textContent = euros(p.familia_mensual) + '/mes';
+    $('condiciones').textContent = p.prueba_dias + ' días gratis. Te avisamos 2 días antes de cobrar. Se cancela en dos toques, cuando quieras, y lo que haya conseguido no se pierde.';
+    if (d.enlace_pago && /^https:\/\//.test(d.enlace_pago)) {
+      $('pagar').href = d.enlace_pago;
+      $('pagar').textContent = 'Empezar la prueba de ' + p.prueba_dias + ' días';
+      $('pagar').hidden = false;
+      $('pronto').hidden = true;
+    }
+    $('cargando').hidden = true;
+    $('contenido').hidden = false;
+  }).catch(caducado);
+})();
+</script>
+</body>
+</html>
