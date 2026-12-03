@@ -17,6 +17,7 @@ El responsable de tus datos es **Sem Tavares González**, creador de NoesIA. Pue
 - **Fallos e ideas:** si nos mandas un fallo o una idea desde Ajustes, guardamos lo que escribes, la captura si la añades, la versión de la app, el modelo de tu móvil y la versión de su sistema, junto a tu cuenta. Antes de añadir una captura, mira que no salga nada que no quieras enseñar.
 - **Cierres inesperados (Android):** si la app se cierra sola, se manda un informe técnico: qué ha fallado, la versión de la app, el modelo del móvil y un identificador de la instalación. No le añadimos tu nombre ni tu correo.
 - **Fallos de la web:** si la web falla, se guarda qué ha fallado, en qué pantalla, la versión, el navegador y el tamaño de la pantalla. Sin tu cuenta, tu nombre ni lo que escribes. Si mandas un fallo o una idea desde la web, en vez del modelo del móvil va el navegador y el tamaño de la pantalla.
+- **Cómo se usa la app:** qué pantallas abres, cuánto tiempo, qué funciones usas (por ejemplo, si acabas una lección o abres el tutor) y si algo va lento o falla. **Nunca lo que escribes.** No va con tu nombre, tu correo ni tu cuenta: va con un código que no se puede deshacer, junto a tu plan, tu curso, tu tramo de edad (12-13, 14-15, 16-17 o 18+) y los días que llevas en la app.
 - **Uso de la inteligencia artificial:** cuánto se usa y cuánto cuesta cada petición, para poner los límites de cada plan.
 - **Pagos (cuando los haya):** qué plan tienes, desde cuándo, hasta cuándo y los avisos de la tienda sobre tu compra. **Nunca vemos ni guardamos tu tarjeta.**
 - **Pruebas legales:** cuándo aceptaste estos textos, qué versión y la edad que declaraste. Si tienes menos de 14 años, también que confirmaste que tus padres o tutores lo saben y están de acuerdo.
@@ -27,7 +28,7 @@ No te pedimos fotos de personas ni tu ubicación. No te pedimos el teléfono de 
 La ley nos pide decir en qué nos basamos para cada uso.
 - **Para darte el servicio que has pedido** (el contrato, que son los términos de uso): tu cuenta, tu plan de estudio, las lecciones, las pruebas, los repasos, el tutor, los deberes, los grupos, los lúmenes y los planes de pago. También para adaptar las explicaciones a tu edad y a tu curso y para que entres desde otro móvil o desde la web.
 - **Porque tú lo aceptas** (consentimiento): los avisos en el móvil, el informe para tu familia, los fallos e ideas que nos mandas y, si eres mayor de edad, los anuncios personalizados. Puedes cambiar de idea cuando quieras: se apagan en Ajustes o en los permisos del móvil, y los comentarios los borramos si nos lo pides.
-- **Porque tenemos un interés legítimo** y lo hacemos con cuidado: proteger a los menores y moderar los grupos, evitar abusos, saber qué falla para arreglarlo y probar qué forma de ofrecer los planes funciona mejor (punto 8). Puedes oponerte escribiéndonos.
+- **Porque tenemos un interés legítimo** y lo hacemos con cuidado: proteger a los menores y moderar los grupos, evitar abusos, saber qué falla para arreglarlo, medir cómo se usa la app para mejorarla y probar qué forma de ofrecer los planes funciona mejor (punto 8). Puedes oponerte escribiéndonos.
 - **Porque la ley nos obliga:** guardar la prueba de que aceptaste estos textos y, cuando haya pagos, los datos de las facturas.
 
 Para proteger a los menores, un adulto y un menor solo pueden ser amigos si están en el mismo grupo, en los grupos con menores se aplican las reglas del más joven, los mensajes se revisan **antes de publicarlos** y los avisos nunca llegan de noche. Si escribes algo que hace pensar que lo estás pasando mal, te enseñamos teléfonos de ayuda (Teléfono ANAR y 024) y queda señalado en nuestros servidores. Nadie recibe un aviso automático por ello.
@@ -41,9 +42,10 @@ No vendemos tus datos. Si eres menor de edad, no hay anuncios personalizados.
 - **Google AdMob** (solo en Android y solo cuando los anuncios estén encendidos): enseña los vídeos (punto 7).
 - **Google Play y RevenueCat** (solo cuando haya pagos): Google Play cobra y RevenueCat nos dice qué plan tienes. RevenueCat recibe un código de tu cuenta, no tu nombre.
 - **Stripe** (solo cuando haya pagos en la web): cobra a los padres que paguen desde la página para familias.
+- **PostHog** (servidores en la Unión Europea, solo cuando esté encendido): recibe lo del punto «Cómo se usa la app» para hacer las gráficas, sin tu dirección IP.
 - **GitHub Pages:** sirve la versión web de la app. Como cualquier web, recibe tu dirección IP al abrirla.
 
-La web guarda en tu navegador lo necesario para que no tengas que entrar cada vez. No usa cookies de publicidad.
+La web guarda en tu navegador lo necesario para que no tengas que entrar cada vez. No usa cookies de publicidad. Para medir el uso, la web solo guarda un identificador en tu navegador si tienes 14 años o más y lo aceptas; si no, usa uno nuevo en cada visita y no guarda nada. Lo cambias en Ajustes → Privacidad.
 
 ## 5. Datos que salen de la Unión Europea
 Anthropic, Google, RevenueCat, Stripe y GitHub son empresas de Estados Unidos o trabajan con servidores de allí, así que parte de los datos del punto 4 puede tratarse fuera de la Unión Europea. Se envían con las garantías que pide la ley: las **cláusulas contractuales tipo** de la Comisión Europea o el **Marco de Privacidad de Datos UE-EE. UU.**, según la empresa. Puedes pedirnos más información por correo.
@@ -74,6 +76,7 @@ Si tienes menos de 14 años, tus padres o tutores tienen que saber que usas Noes
 - **Los mensajes retenidos o denunciados:** mientras se revisan y, como mucho, mientras exista la cuenta.
 - **Los fallos e ideas:** mientras tengas la cuenta, o antes si nos lo pides.
 - **Los informes de cierres inesperados:** Firebase los borra a los 90 días.
+- **Cómo se usa la app:** 12 meses, y se borra antes si borras tu cuenta.
 - **Las pruebas de que aceptaste los textos:** se borran con la cuenta.
 - **Los datos de las compras:** el tiempo que pida la ley de impuestos, si la hubo.
 - **Las lecciones y preguntas que prepara la inteligencia artificial:** pueden reutilizarse para otros alumnos del mismo tema, sin tu nombre y sin tus respuestas, y pueden seguir después de que borres tu cuenta. Tus apuntes no se guardan ahí.
