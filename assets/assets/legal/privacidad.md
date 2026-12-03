@@ -16,6 +16,7 @@ El responsable de tus datos es **Sem Tavares González**, creador de NoesIA. Pue
 - **El aparato:** un identificador al azar que crea la app (no es el de tu móvil) para evitar abusos, por ejemplo invitarse a uno mismo o repetir una prueba gratis.
 - **Fallos e ideas:** si nos mandas un fallo o una idea desde Ajustes, guardamos lo que escribes, la captura si la añades, la versión de la app, el modelo de tu móvil y la versión de su sistema, junto a tu cuenta. Antes de añadir una captura, mira que no salga nada que no quieras enseñar.
 - **Cierres inesperados (Android):** si la app se cierra sola, se manda un informe técnico: qué ha fallado, la versión de la app, el modelo del móvil y un identificador de la instalación. No le añadimos tu nombre ni tu correo.
+- **Fallos de la web:** si la web falla, se guarda qué ha fallado, en qué pantalla, la versión, el navegador y el tamaño de la pantalla. Sin tu cuenta, tu nombre ni lo que escribes. Si mandas un fallo o una idea desde la web, en vez del modelo del móvil va el navegador y el tamaño de la pantalla.
 - **Uso de la inteligencia artificial:** cuánto se usa y cuánto cuesta cada petición, para poner los límites de cada plan.
 - **Pagos (cuando los haya):** qué plan tienes, desde cuándo, hasta cuándo y los avisos de la tienda sobre tu compra. **Nunca vemos ni guardamos tu tarjeta.**
 - **Pruebas legales:** cuándo aceptaste estos textos, qué versión y la edad que declaraste. Si tienes menos de 14 años, también que confirmaste que tus padres o tutores lo saben y están de acuerdo.
