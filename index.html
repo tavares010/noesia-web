@@ -3,9 +3,24 @@
 <head>
   <base href="/noesia-web/">
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NoesIA: estudia con Nus hasta el examen.">
+  <title>NoesIA — App de estudio para ESO y Bachillerato</title>
+  <meta name="description" content="NoesIA te hace un plan de estudio hasta el examen y te acompaña cada día: lecciones claras, pruebas, repasos en el momento justo y ayuda con los deberes sin darte la solución. Para alumnos de ESO y Bachillerato.">
+  <!-- Al compartir el enlace (WhatsApp, Instagram, X…). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NoesIA">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="NoesIA — App de estudio para ESO y Bachillerato">
+  <meta property="og:description" content="Un plan hasta el examen, lecciones, pruebas, repasos y ayuda con los deberes. Estudia con Nus.">
+  <meta property="og:url" content="https://tavares010.github.io/noesia-web/">
+  <meta property="og:image" content="https://tavares010.github.io/noesia-web/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nus, la mascota de NoesIA, junto al nombre de la app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NoesIA — App de estudio para ESO y Bachillerato">
+  <meta name="twitter:description" content="Un plan hasta el examen, lecciones, pruebas, repasos y ayuda con los deberes. Estudia con Nus.">
+  <meta name="twitter:image" content="https://tavares010.github.io/noesia-web/social.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="NoesIA">
@@ -13,7 +28,6 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
-  <title>NoesIA</title>
   <!-- Pantalla de carga (parte 11): Nus flota mientras se descarga la app.
        Con «reducir movimiento», quieto. Se quita con el primer fotograma. -->
   <style>
@@ -37,6 +51,19 @@
       background: #B9A8FF; animation: punto 0.9s ease-in-out infinite; }
     #carga .puntos span:nth-child(2) { animation-delay: 0.15s; }
     #carga .puntos span:nth-child(3) { animation-delay: 0.3s; }
+    /* A.5 · Si no carga: el motivo va a errores_web y aquí, qué hacer. */
+    #carga[data-fallo] .puntos, #carga[data-fallo] .preparando, #carga[data-fallo] .sobre { display: none; }
+    #fallo-carga { max-width: 340px; padding: 0 20px; text-align: center; }
+    #fallo-carga h1 { margin: 0 0 8px; font-size: 22px; color: #FFFFFF; }
+    #fallo-carga p { margin: 0 0 18px; font-size: 15px; font-weight: 500; line-height: 1.5; }
+    #fallo-carga .acciones { display: flex; flex-direction: column; gap: 10px; }
+    #fallo-carga button, #fallo-carga .boton { min-height: 48px; border-radius: 16px; font: inherit; font-size: 16px;
+      font-weight: 800; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+    #fallo-carga button { background: #B9A8FF; color: #16112E; border: 0; }
+    #fallo-carga .boton { background: transparent; color: #B9A8FF; border: 2px solid #B9A8FF; box-sizing: border-box; }
+    #fallo-carga button:focus-visible, #fallo-carga a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    #fallo-carga .contacto { margin-top: 14px; font-size: 14px; }
+    #fallo-carga .contacto a { color: #B9A8FF; font-weight: 700; }
     @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     @keyframes punto { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
     @media (prefers-reduced-motion: reduce) {
@@ -49,7 +76,16 @@
     <img class="nus" src="nus.svg" alt="">
     <img class="nombre" src="nombre.svg" alt="NoesIA">
     <div class="puntos" aria-hidden="true"><span></span><span></span><span></span></div>
-    <p>Nus está preparando tu estudio…</p>
+    <p class="preparando">Nus está preparando tu estudio…</p>
+    <div id="fallo-carga" hidden>
+      <h1>No ha cargado bien</h1>
+      <p>Puede ser la conexión o el navegador. Vuelve a intentarlo; si sigue igual, ábrela en Chrome.</p>
+      <div class="acciones">
+        <button id="fallo-reintentar" type="button">Reintentar</button>
+        <a id="fallo-chrome" class="boton" href="#">Abrir en Chrome</a>
+      </div>
+      <p class="contacto">¿Sigue sin ir? Escríbenos a <a href="mailto:noesia.ia.app@gmail.com">noesia.ia.app@gmail.com</a></p>
+    </div>
     <!-- Lo que leen Google y los buscadores (y quien espera a que cargue). -->
     <p class="sobre">NoesIA es una app de estudio para alumnos de ESO y Bachillerato en España: te organiza el estudio hasta el examen, te lo explica, te pregunta, te ayuda con los deberes sin darte la solución y te deja estudiar con tu clase.</p>
     <nav><a href="descargar/">Android (pre-beta)</a> · <a href="privacidad/">Privacidad</a> · <a href="terminos/">Términos</a> · <a href="mailto:noesia.ia.app@gmail.com">Contacto</a></nav>

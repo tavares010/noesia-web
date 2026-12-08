@@ -38,10 +38,100 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"89c39edfdfae2949f6806e4a315c0c08522238b7","wasmHashes":{"canvaskit.wasm":"fbed517a43e82452404446683f00f2e876d835aed84410695759e67b6bb01cd3","chromium/canvaskit.wasm":"ae8ff1d858140f7b1300ced3fa89fb8c9dce0a400a0f4f1e11f6dcfb3315fdcf","skwasm.wasm":"e540fd5e8303b7b68ec2718cb49e9c421f8ade3075b15e02a7059a62654df9a1","skwasm_heavy.wasm":"565f5cc1cca6ab120f11934b105f01fec4b58b480c82e0889dca93af8e6f8635","webparagraph/canvaskit.wasm":"0ce1b05082efdc8529550e8a01f6ff0593972d55525035010e26f5600aa9f254","wimp.wasm":"e924eaafd801d41e017d178f3fd5cf8a417f641fe35c9ed34a4e1d7582283e0c","main.dart.wasm":"a1db84dd376fa2b8a61eb25e4c53a2dee7fc05b7bd9fbb0e699612432dcec0f5"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"useLocalCanvasKit":true};
+_flutter.buildConfig = {"engineRevision":"89c39edfdfae2949f6806e4a315c0c08522238b7","wasmHashes":{"canvaskit.wasm":"fbed517a43e82452404446683f00f2e876d835aed84410695759e67b6bb01cd3","chromium/canvaskit.wasm":"ae8ff1d858140f7b1300ced3fa89fb8c9dce0a400a0f4f1e11f6dcfb3315fdcf","skwasm.wasm":"e540fd5e8303b7b68ec2718cb49e9c421f8ade3075b15e02a7059a62654df9a1","skwasm_heavy.wasm":"565f5cc1cca6ab120f11934b105f01fec4b58b480c82e0889dca93af8e6f8635","webparagraph/canvaskit.wasm":"0ce1b05082efdc8529550e8a01f6ff0593972d55525035010e26f5600aa9f254","wimp.wasm":"e924eaafd801d41e017d178f3fd5cf8a417f641fe35c9ed34a4e1d7582283e0c","main.dart.wasm":"10ae8ae648d2f73564f48907bb31dd3dc92b0c68a670d3170359e2d6eff16e5d"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.wasm","jsSupportRuntimePath":"main.dart.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}],"useLocalCanvasKit":true};
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "2957129600" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+
+// Arranque de NoesIA (PROMPT, bloque A.4 y A.5).
+// - Sin Service Worker: el que ponía Flutter está obsoleto y solo se borraba a
+//   sí mismo y recargaba la página. Quien aún lo tenga lo pierde con una sola
+//   recarga (lo hace flutter_service_worker.js, que Flutter sigue generando).
+// - Si a los 20 s no hay primer fotograma, o falla la descarga o el motor,
+//   sale «No ha cargado bien» y el motivo se guarda en errores_web (parte 45).
+(function () {
+  // Las pone tool/publicar_web.sh desde .env (la clave pública, que ya va en la app).
+  var SUPABASE_URL = 'https://rzkgufpyzznyduhfgkoj.supabase.co';
+  var SUPABASE_ANON = 'sb_publishable_QbZuLBeeJtDtmXi47JRqtA_hRo-mNJJ';
+  var ESPERA_MS = 20000;
+  var listo = false;
+  var avisado = false;
+
+  function texto(e) {
+    return String((e && (e.message || e)) || 'desconocido').slice(0, 200);
   }
-});
+
+  function apuntar(motivo) {
+    if (SUPABASE_URL.indexOf('__') === 0) return; // compilación local, sin servidor
+    try {
+      fetch(SUPABASE_URL + '/rest/v1/rpc/apuntar_error_web', {
+        method: 'POST',
+        keepalive: true,
+        headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p_tipo: 'plataforma',
+          p_mensaje: 'carga: ' + motivo,
+          p_ruta: location.pathname.slice(0, 120),
+          p_version: 'carga',
+          p_navegador: (navigator.userAgent || '').slice(0, 120),
+        }),
+      }).catch(function () {});
+    } catch (_) {}
+  }
+
+  // «Abrir en Chrome»: solo en el móvil y si no se está ya en Chrome (sobre
+  // todo para los navegadores de Instagram o TikTok).
+  function enlaceChrome() {
+    var ua = navigator.userAgent || '';
+    var chromeDeVerdad = /Chrome\/|CriOS\//.test(ua) && !/; wv\)|Edg|OPR|SamsungBrowser|Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/.test(ua);
+    if (chromeDeVerdad) return null;
+    var resto = location.host + location.pathname + location.search;
+    if (/Android/.test(ua)) return 'intent://' + resto + '#Intent;scheme=https;package=com.android.chrome;end';
+    if (/iPhone|iPad|iPod/.test(ua)) return 'googlechromes://' + resto;
+    return null;
+  }
+
+  function noHaCargado(motivo) {
+    if (listo || avisado) return;
+    avisado = true;
+    console.warn('[carga] ' + motivo);
+    apuntar(motivo);
+    var panel = document.getElementById('fallo-carga');
+    var carga = document.getElementById('carga');
+    if (!panel) return;
+    if (carga) carga.setAttribute('data-fallo', '');
+    var chrome = document.getElementById('fallo-chrome');
+    var url = enlaceChrome();
+    if (chrome) {
+      if (url) chrome.setAttribute('href', url);
+      else chrome.remove();
+    }
+    panel.hidden = false;
+    var boton = document.getElementById('fallo-reintentar');
+    if (boton) {
+      boton.onclick = function () { location.reload(); };
+      boton.focus();
+    }
+  }
+
+  window.addEventListener('flutter-first-frame', function () {
+    listo = true;
+    var panel = document.getElementById('fallo-carga');
+    if (panel) panel.remove();
+  });
+  setTimeout(function () { noHaCargado('sin primer fotograma a los ' + ESPERA_MS / 1000 + ' s'); }, ESPERA_MS);
+
+  try {
+    var carga = _flutter.loader.load({
+      onEntrypointLoaded: async function (motor) {
+        try {
+          var app = await motor.initializeEngine();
+          await app.runApp();
+        } catch (e) {
+          noHaCargado('motor: ' + texto(e));
+        }
+      },
+    });
+    if (carga && carga.catch) carga.catch(function (e) { noHaCargado('descarga: ' + texto(e)); });
+  } catch (e) {
+    noHaCargado('arranque: ' + texto(e));
+  }
+})();

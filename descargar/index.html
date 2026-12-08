@@ -6,8 +6,9 @@
 <title>Descargar NoesIA para Android (pre-beta)</title>
 <meta name="description" content="Descarga la pre-beta de NoesIA para Android e instálala en 3 pasos.">
 <link rel="icon" type="image/png" href="../favicon.png">
-<!-- Parte 45 · Pre-beta sin tienda: el APK está en la última «release» de
-     GitHub (mismo nombre siempre, así este enlace no cambia). -->
+<!-- Parte 45 · Pre-beta sin tienda: el APK está en una «release» de GitHub.
+     A.8: la ficha (versión, fecha, tamaño, novedades y SHA-256) y el enlace a
+     esa release concreta los pone tool/ficha_apk.py. -->
 <style>
   :root { color-scheme: light; }
   body { margin: 0; background: #F7F5FF; color: #1B1340; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
@@ -26,6 +27,12 @@
     text-decoration: none; padding: 14px 18px; border-radius: 16px; box-shadow: 0 4px 0 #4B2FD6; margin: 18px 0 6px; min-height: 24px; }
   .boton:focus-visible { outline: 3px solid #1B1340; outline-offset: 3px; }
   .nota { color: #5B5675; font-size: 14px; }
+  .ficha { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 14px 0 0; font-size: 15px; }
+  .ficha dt { color: #5B5675; }
+  .ficha dd { margin: 0; font-weight: 700; }
+  .sha { margin-top: 22px; font-size: 14px; color: #5B5675; }
+  .sha summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: #4B2FD6; }
+  .sha code { display: block; word-break: break-all; background: #F7F5FF; padding: 10px 12px; border-radius: 12px; color: #1B1340; font-size: 13px; }
   footer { text-align: center; font-size: 14px; color: #5B5675; padding: 16px; }
   footer a { display: inline-block; padding: 10px 6px; font-weight: 700; text-decoration: none; }
 </style>
@@ -36,8 +43,23 @@
 <article>
 <h1>NoesIA para Android (pre-beta)</h1>
 <p>Es la versión de prueba, antes de que NoesIA esté en Google Play. Tu progreso se guarda en tu cuenta: es el mismo que en la web.</p>
-<a class="boton" href="https://github.com/tavares010/noesia-web/releases/latest/download/noesia.apk">Descargar para Android (pre-beta)</a>
-<p class="nota">Archivo APK, para Android 7 o más nuevo.</p>
+<!-- APK:INICIO (lo escribe tool/ficha_apk.py; no lo cambies a mano) -->
+<a class="boton" href="https://github.com/tavares010/noesia-web/releases/download/v0.1.0-pre46/noesia.apk">Descargar para Android (pre-beta)</a>
+<dl class="ficha">
+  <dt>Versión</dt><dd>0.1.0-pre46</dd>
+  <dt>Fecha</dt><dd>3 de diciembre de 2026</dd>
+  <dt>Tamaño</dt><dd>133 MB</dd>
+</dl>
+<p class="nota">Archivo APK, para Android 7 o más nuevo. <a href="https://github.com/tavares010/noesia-web/releases/tag/v0.1.0-pre46">Ver esta versión en GitHub</a>.</p>
+<h2>Novedades de esta versión</h2>
+<ul>
+<li>Firmada con la clave definitiva. <strong>Si tenías instalada una versión anterior, desinstálala antes</strong>: tus datos están en el servidor, vuelve a entrar con Google o con tu correo.</li>
+<li>Para instalarla, Android te pedirá permitir apps de esta fuente.</li>
+<li>Si algo falla: Ajustes → «Enviar un fallo o una idea».</li>
+</ul>
+<details class="sha"><summary>Comprobar el archivo (SHA-256)</summary>
+<p>Si el archivo está entero, su huella SHA-256 es:</p><code>3bc77de3a42a96451d47dd2977d07e5d29dd789f73b1ee9f02779c4650044adf</code></details>
+<!-- APK:FIN -->
 
 <h2>Cómo instalarla</h2>
 <ol>
