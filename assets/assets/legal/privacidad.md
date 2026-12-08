@@ -40,6 +40,7 @@ No vendemos tus datos. Si eres menor de edad, no hay anuncios personalizados.
 - **Anthropic** (la inteligencia artificial Claude): recibe el texto de tus apuntes, tus respuestas, lo que escribes al tutor, tus deberes (y la foto o las páginas escaneadas, si no se leen en tu móvil) y los mensajes de los grupos para revisarlos antes de publicarlos. No recibe tu correo ni tu fecha de nacimiento: solo tu curso y, a veces, tu edad, para adaptar la explicación. En los mensajes de los grupos recibe el nombre que se ve en el grupo.
 - **Google:** si entras con tu cuenta de Google, nos dice tu correo y tu nombre; Gmail envía los correos con tu código para entrar y, si lo activas, el informe para tu familia; Firebase entrega los avisos al móvil y recibe los informes de cierres inesperados (Firebase Crashlytics). Si está encendida la voz de «Escúchalo», Google Cloud recibe la frase de la lección que se lee, sin tus datos.
 - **Google AdMob** (solo en Android y solo cuando los anuncios estén encendidos): enseña los vídeos (punto 7).
+- **Google AdSense** (solo en la web y solo cuando el banner esté encendido): enseña la franja de publicidad (punto 7). A los menores de 18, con el trato de menores de Google y sin personalizar.
 - **Google Play y RevenueCat** (solo cuando haya pagos): Google Play cobra y RevenueCat nos dice qué plan tienes. RevenueCat recibe un código de tu cuenta, no tu nombre.
 - **Stripe** (solo cuando haya pagos en la web): cobra a los padres que paguen desde la página para familias.
 - **PostHog** (servidores en la Unión Europea, solo cuando esté encendido): recibe lo del punto «Cómo se usa la app» para hacer las gráficas, sin tu dirección IP.
@@ -58,9 +59,9 @@ Tú decides si lo activas, en Ajustes → «Informe para mi familia». Enseña t
 «Pídeselo a tus padres» crea un enlace de 7 días a una página con tu nombre y los precios.
 
 ## 7. Anuncios
-Solo en el plan Free, solo vídeos y nunca mientras estudias. En los vídeos entre pantallas, tampoco de noche. Ahora mismo pueden estar apagados.
+Solo en el plan Free y nunca mientras estudias. En el móvil, solo vídeos (los que van entre pantallas, tampoco de noche). En la web, una franja de publicidad abajo, fuera de la app: no tapa nada, no se mueve ni suena y no sale en las lecciones, las pruebas, los repasos, los deberes ni con el tutor. Ahora mismo pueden estar apagados.
 - **Si tienes menos de 18 años:** los anuncios **no son personalizados** y pedimos a Google el trato para menores, que no envía el identificador de publicidad del móvil.
-- **Si tienes 18 o más:** Google te pregunta antes si aceptas anuncios personalizados. Puedes decir que no y la app funciona igual.
+- **Si tienes 18 o más:** Google te pregunta antes si aceptas anuncios personalizados. Puedes decir que no y la app funciona igual. En la web, mientras no esté el aviso de Google para preguntarlo, tampoco son personalizados.
 - **Qué recibe Google para enseñar el vídeo:** tu dirección IP (que puede indicar una zona aproximada), datos técnicos del móvil, si has visto o tocado el anuncio y, solo si eres mayor de edad, el identificador de publicidad.
 - **Vídeos con premio:** Google nos confirma que has visto el vídeo con un código de un solo uso, sin tu nombre ni tu correo.
 
