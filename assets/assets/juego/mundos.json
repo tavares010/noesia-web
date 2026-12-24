@@ -1,0 +1,402 @@
+{
+ "historia": {
+  "nombre": "Historia",
+  "cielo": [
+   "#FF9E6B",
+   "#FF7F92",
+   "#C564CE",
+   "#4E3BB0",
+   "#2B1E6B",
+   "#1A1145"
+  ],
+  "cerros": [
+   "#C15EC9",
+   "#AD43B6",
+   "#4A3A9C",
+   "#372880"
+  ],
+  "roca": [
+   "#211655",
+   "#130D36"
+  ],
+  "camino": [
+   "#BBB0F2",
+   "#8A7ADC"
+  ]
+ },
+ "lengua": {
+  "nombre": "Lengua",
+  "cielo": [
+   "#FFE08A",
+   "#9BE3B8",
+   "#64CEA2",
+   "#3BB0A8",
+   "#1E6B66",
+   "#114542"
+  ],
+  "cerros": [
+   "#5EC99D",
+   "#43B687",
+   "#3A9C96",
+   "#28807A"
+  ],
+  "roca": [
+   "#165550",
+   "#0D3633"
+  ],
+  "camino": [
+   "#B0F2EE",
+   "#7ADCD5"
+  ]
+ },
+ "mates": {
+  "nombre": "Matemáticas",
+  "cielo": [
+   "#8FE8FF",
+   "#5FB8F5",
+   "#6495CE",
+   "#3B4AB0",
+   "#1E296B",
+   "#111845"
+  ],
+  "cerros": [
+   "#5E90C9",
+   "#4379B6",
+   "#3A479C",
+   "#283480"
+  ],
+  "roca": [
+   "#161F55",
+   "#0D1236"
+  ],
+  "camino": [
+   "#B0B9F2",
+   "#7A87DC"
+  ]
+ },
+ "biologia": {
+  "nombre": "Biología",
+  "cielo": [
+   "#FFF0A0",
+   "#A8E88A",
+   "#64CE64",
+   "#3BB075",
+   "#1E6B45",
+   "#11452B"
+  ],
+  "cerros": [
+   "#5EC95E",
+   "#43B643",
+   "#3A9C6B",
+   "#288054"
+  ],
+  "roca": [
+   "#165536",
+   "#0D3621"
+  ],
+  "camino": [
+   "#B0F2D1",
+   "#7ADCAB"
+  ]
+ },
+ "geologia": {
+  "nombre": "Geología",
+  "cielo": [
+   "#FFC27A",
+   "#FF8A5C",
+   "#CE7D64",
+   "#B03B4E",
+   "#6B1E2B",
+   "#45111A"
+  ],
+  "cerros": [
+   "#C9775E",
+   "#B65E43",
+   "#9C3A4A",
+   "#802837"
+  ],
+  "roca": [
+   "#551621",
+   "#360D13"
+  ],
+  "camino": [
+   "#F2B0BB",
+   "#DC7A8A"
+  ]
+ },
+ "fisica": {
+  "nombre": "Física",
+  "cielo": [
+   "#8C7BFF",
+   "#6A5AE8",
+   "#6B64CE",
+   "#3B52B0",
+   "#1E2E6B",
+   "#111C45"
+  ],
+  "cerros": [
+   "#655EC9",
+   "#4B43B6",
+   "#3A4E9C",
+   "#283A80"
+  ],
+  "roca": [
+   "#162355",
+   "#0D1536"
+  ],
+  "camino": [
+   "#B0BDF2",
+   "#7A8EDC"
+  ]
+ },
+ "quimica": {
+  "nombre": "Química",
+  "cielo": [
+   "#C9FFB0",
+   "#7BE0C8",
+   "#64CECB",
+   "#663BB0",
+   "#3B1E6B",
+   "#241145"
+  ],
+  "cerros": [
+   "#5EC9C6",
+   "#43B6B3",
+   "#5E3A9C",
+   "#482880"
+  ],
+  "roca": [
+   "#2D1655",
+   "#1C0D36"
+  ],
+  "camino": [
+   "#C8B0F2",
+   "#9E7ADC"
+  ]
+ },
+ "filosofia": {
+  "nombre": "Filosofía",
+  "cielo": [
+   "#FFD6A8",
+   "#D9A0F0",
+   "#9D64CE",
+   "#5E3BB0",
+   "#351E6B",
+   "#211145"
+  ],
+  "cerros": [
+   "#975EC9",
+   "#8143B6",
+   "#573A9C",
+   "#432880"
+  ],
+  "roca": [
+   "#291655",
+   "#190D36"
+  ],
+  "camino": [
+   "#C4B0F2",
+   "#977ADC"
+  ]
+ },
+ "arte": {
+  "nombre": "Arte",
+  "cielo": [
+   "#FFD0B0",
+   "#FF9CC2",
+   "#CE6495",
+   "#B03BB0",
+   "#6B1E6B",
+   "#451145"
+  ],
+  "cerros": [
+   "#C95E90",
+   "#B64379",
+   "#9C3A9C",
+   "#802880"
+  ],
+  "roca": [
+   "#551655",
+   "#360D36"
+  ],
+  "camino": [
+   "#F2B0F2",
+   "#DC7ADC"
+  ]
+ },
+ "musica": {
+  "nombre": "Música",
+  "cielo": [
+   "#FFB8E0",
+   "#E98CF0",
+   "#CE64B9",
+   "#813BB0",
+   "#4D1E6B",
+   "#311145"
+  ],
+  "cerros": [
+   "#C95EB4",
+   "#B6439F",
+   "#753A9C",
+   "#5D2880"
+  ],
+  "roca": [
+   "#3C1655",
+   "#250D36"
+  ],
+  "camino": [
+   "#D8B0F2",
+   "#B57ADC"
+  ]
+ },
+ "educacion_fisica": {
+  "nombre": "Educación Física",
+  "cielo": [
+   "#FFE680",
+   "#FFB45C",
+   "#CE9264",
+   "#B04A3B",
+   "#6B291E",
+   "#451811"
+  ],
+  "cerros": [
+   "#C98D5E",
+   "#B67543",
+   "#9C473A",
+   "#803428"
+  ],
+  "roca": [
+   "#551F16",
+   "#36120D"
+  ],
+  "camino": [
+   "#F2B9B0",
+   "#DC877A"
+  ]
+ },
+ "tecnologia": {
+  "nombre": "Tecnología",
+  "cielo": [
+   "#A8F5F0",
+   "#6CC8F0",
+   "#64B9CE",
+   "#3B62B0",
+   "#1E386B",
+   "#112345"
+  ],
+  "cerros": [
+   "#5EB4C9",
+   "#439FB6",
+   "#3A5B9C",
+   "#284680"
+  ],
+  "roca": [
+   "#162B55",
+   "#0D1A36"
+  ],
+  "camino": [
+   "#B0C6F2",
+   "#7A9BDC"
+  ]
+ },
+ "economia": {
+  "nombre": "Economía",
+  "cielo": [
+   "#FFF0A0",
+   "#C8E878",
+   "#9DCE64",
+   "#3BB089",
+   "#1E6B52",
+   "#114534"
+  ],
+  "cerros": [
+   "#97C95E",
+   "#81B643",
+   "#3A9C7C",
+   "#288063"
+  ],
+  "roca": [
+   "#165540",
+   "#0D3628"
+  ],
+  "camino": [
+   "#B0F2DC",
+   "#7ADCBB"
+  ]
+ },
+ "ingles": {
+  "nombre": "Inglés e idiomas",
+  "cielo": [
+   "#FFD8C0",
+   "#9CC4FF",
+   "#6484CE",
+   "#3B3BB0",
+   "#1E1E6B",
+   "#111145"
+  ],
+  "cerros": [
+   "#5E7EC9",
+   "#4366B6",
+   "#3A3A9C",
+   "#282880"
+  ],
+  "roca": [
+   "#161655",
+   "#0D0D36"
+  ],
+  "camino": [
+   "#B0B0F2",
+   "#7A7ADC"
+  ]
+ },
+ "geografia": {
+  "nombre": "Geografía",
+  "cielo": [
+   "#C0F0FF",
+   "#9BE3B8",
+   "#64CEBC",
+   "#3B89B0",
+   "#1E526B",
+   "#113445"
+  ],
+  "cerros": [
+   "#5EC9B8",
+   "#43B6A3",
+   "#3A7C9C",
+   "#286380"
+  ],
+  "roca": [
+   "#164055",
+   "#0D2836"
+  ],
+  "camino": [
+   "#B0DCF2",
+   "#7ABBDC"
+  ]
+ },
+ "otra": {
+  "nombre": "Otra asignatura",
+  "cielo": [
+   "#FFC8A0",
+   "#C8A0F0",
+   "#8464CE",
+   "#463BB0",
+   "#261E6B",
+   "#171145"
+  ],
+  "cerros": [
+   "#7E5EC9",
+   "#6643B6",
+   "#443A9C",
+   "#312880"
+  ],
+  "roca": [
+   "#1D1655",
+   "#110D36"
+  ],
+  "camino": [
+   "#B7B0F2",
+   "#847ADC"
+  ]
+ }
+}
