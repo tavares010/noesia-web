@@ -11455,11 +11455,12 @@ r=s.b
 q=r[0]
 r=B.b.kz(r,1)
 return new A.alU(s.d,r,s.c,q,s.e,s.f)}p=a2.a
-o=b?150:38
+o=b?B.c.a5(a2.b-a-84-70*a0,110,150):38
 r=a2.b
 n=a0===0
 if(n)m=72
-else{l=b?70:50
+else{if(b)l=a0<=10?54:70
+else l=50
 k=b?120:104
 m=B.c.a5((r-a-84-o)/a0,l,k)}l=a+84
 j=Math.max(r,l+o+m*Math.max(a0,1))
