@@ -1,0 +1,268 @@
+[
+ {
+  "id": "vagoneta_violeta",
+  "titulo": "Vagoneta violeta",
+  "ancho": 160,
+  "alto": 116,
+  "archivo": "assets/juego/minijuegos/vagoneta_violeta.svg"
+ },
+ {
+  "id": "vagoneta_naranja",
+  "titulo": "Vagoneta naranja",
+  "ancho": 160,
+  "alto": 116,
+  "archivo": "assets/juego/minijuegos/vagoneta_naranja.svg"
+ },
+ {
+  "id": "vagoneta_azul",
+  "titulo": "Vagoneta azul",
+  "ancho": 160,
+  "alto": 116,
+  "archivo": "assets/juego/minijuegos/vagoneta_azul.svg"
+ },
+ {
+  "id": "vagoneta_verde",
+  "titulo": "Vagoneta verde",
+  "ancho": 160,
+  "alto": 116,
+  "archivo": "assets/juego/minijuegos/vagoneta_verde.svg"
+ },
+ {
+  "id": "puerta_violeta",
+  "titulo": "Puerta violeta",
+  "ancho": 150,
+  "alto": 210,
+  "archivo": "assets/juego/minijuegos/puerta_violeta.svg"
+ },
+ {
+  "id": "puerta_naranja",
+  "titulo": "Puerta naranja",
+  "ancho": 150,
+  "alto": 210,
+  "archivo": "assets/juego/minijuegos/puerta_naranja.svg"
+ },
+ {
+  "id": "puerta_abierta",
+  "titulo": "Puerta abierta",
+  "ancho": 150,
+  "alto": 210,
+  "archivo": "assets/juego/minijuegos/puerta_abierta.svg"
+ },
+ {
+  "id": "peldano",
+  "titulo": "Peldaño",
+  "ancho": 220,
+  "alto": 54,
+  "archivo": "assets/juego/minijuegos/peldano.svg"
+ },
+ {
+  "id": "cohete_punta",
+  "titulo": "Punta del cohete",
+  "ancho": 200,
+  "alto": 112,
+  "archivo": "assets/juego/minijuegos/cohete_punta.svg"
+ },
+ {
+  "id": "cohete_cuerpo",
+  "titulo": "Tramo del cohete",
+  "ancho": 200,
+  "alto": 46,
+  "archivo": "assets/juego/minijuegos/cohete_cuerpo.svg"
+ },
+ {
+  "id": "cohete_motor",
+  "titulo": "Motor del cohete",
+  "ancho": 240,
+  "alto": 60,
+  "archivo": "assets/juego/minijuegos/cohete_motor.svg"
+ },
+ {
+  "id": "cohete_fuego",
+  "titulo": "Fuego del cohete",
+  "ancho": 100,
+  "alto": 120,
+  "archivo": "assets/juego/minijuegos/cohete_fuego.svg"
+ },
+ {
+  "id": "locomotora",
+  "titulo": "Locomotora",
+  "ancho": 170,
+  "alto": 130,
+  "archivo": "assets/juego/minijuegos/locomotora.svg"
+ },
+ {
+  "id": "vagon_azul",
+  "titulo": "Vagón azul",
+  "ancho": 150,
+  "alto": 118,
+  "archivo": "assets/juego/minijuegos/vagon_azul.svg"
+ },
+ {
+  "id": "vagon_verde",
+  "titulo": "Vagón verde",
+  "ancho": 150,
+  "alto": 118,
+  "archivo": "assets/juego/minijuegos/vagon_verde.svg"
+ },
+ {
+  "id": "vagon_naranja",
+  "titulo": "Vagón naranja",
+  "ancho": 150,
+  "alto": 118,
+  "archivo": "assets/juego/minijuegos/vagon_naranja.svg"
+ },
+ {
+  "id": "vagon_rosa",
+  "titulo": "Vagón rosa",
+  "ancho": 150,
+  "alto": 118,
+  "archivo": "assets/juego/minijuegos/vagon_rosa.svg"
+ },
+ {
+  "id": "humo",
+  "titulo": "Humo",
+  "ancho": 60,
+  "alto": 50,
+  "archivo": "assets/juego/minijuegos/humo.svg"
+ },
+ {
+  "id": "bombilla_apagada",
+  "titulo": "Bombilla apagada",
+  "ancho": 70,
+  "alto": 84,
+  "archivo": "assets/juego/minijuegos/bombilla_apagada.svg"
+ },
+ {
+  "id": "bombilla_encendida",
+  "titulo": "Bombilla encendida",
+  "ancho": 70,
+  "alto": 84,
+  "archivo": "assets/juego/minijuegos/bombilla_encendida.svg"
+ },
+ {
+  "id": "enchufe",
+  "titulo": "Enchufe",
+  "ancho": 56,
+  "alto": 44,
+  "archivo": "assets/juego/minijuegos/enchufe.svg"
+ },
+ {
+  "id": "llave_oro",
+  "titulo": "Llave",
+  "ancho": 92,
+  "alto": 40,
+  "archivo": "assets/juego/minijuegos/llave_oro.svg"
+ },
+ {
+  "id": "sombra",
+  "titulo": "Sombra",
+  "ancho": 100,
+  "alto": 104,
+  "archivo": "assets/juego/minijuegos/sombra.svg"
+ },
+ {
+  "id": "sombra_iluminada",
+  "titulo": "Sombra iluminada",
+  "ancho": 100,
+  "alto": 104,
+  "archivo": "assets/juego/minijuegos/sombra_iluminada.svg"
+ },
+ {
+  "id": "estrella_apagada",
+  "titulo": "Estrella por encender",
+  "ancho": 60,
+  "alto": 60,
+  "archivo": "assets/juego/minijuegos/estrella_apagada.svg"
+ },
+ {
+  "id": "estrella_encendida",
+  "titulo": "Estrella encendida",
+  "ancho": 60,
+  "alto": 60,
+  "archivo": "assets/juego/minijuegos/estrella_encendida.svg"
+ },
+ {
+  "id": "caldero",
+  "titulo": "Caldero",
+  "ancho": 230,
+  "alto": 170,
+  "archivo": "assets/juego/minijuegos/caldero.svg"
+ },
+ {
+  "id": "burbuja",
+  "titulo": "Burbuja",
+  "ancho": 30,
+  "alto": 30,
+  "archivo": "assets/juego/minijuegos/burbuja.svg"
+ },
+ {
+  "id": "matraz",
+  "titulo": "Matraz",
+  "ancho": 80,
+  "alto": 96,
+  "archivo": "assets/juego/minijuegos/matraz.svg"
+ },
+ {
+  "id": "linterna",
+  "titulo": "Linterna",
+  "ancho": 110,
+  "alto": 60,
+  "archivo": "assets/juego/minijuegos/linterna.svg"
+ },
+ {
+  "id": "chincheta",
+  "titulo": "Marca del dibujo",
+  "ancho": 44,
+  "alto": 54,
+  "archivo": "assets/juego/minijuegos/chincheta.svg"
+ },
+ {
+  "id": "tirachinas",
+  "titulo": "Lanzador",
+  "ancho": 84,
+  "alto": 96,
+  "archivo": "assets/juego/minijuegos/tirachinas.svg"
+ },
+ {
+  "id": "diana",
+  "titulo": "Luz que hay que alcanzar",
+  "ancho": 72,
+  "alto": 72,
+  "archivo": "assets/juego/minijuegos/diana.svg"
+ },
+ {
+  "id": "cueva_oscura",
+  "titulo": "Cueva",
+  "ancho": 140,
+  "alto": 120,
+  "archivo": "assets/juego/minijuegos/cueva_oscura.svg"
+ },
+ {
+  "id": "cueva_luz",
+  "titulo": "Cueva con luz",
+  "ancho": 140,
+  "alto": 120,
+  "archivo": "assets/juego/minijuegos/cueva_luz.svg"
+ },
+ {
+  "id": "cactus",
+  "titulo": "Cactus",
+  "ancho": 50,
+  "alto": 80,
+  "archivo": "assets/juego/minijuegos/cactus.svg"
+ },
+ {
+  "id": "rail",
+  "titulo": "Vía",
+  "ancho": 120,
+  "alto": 24,
+  "archivo": "assets/juego/minijuegos/rail.svg"
+ },
+ {
+  "id": "muelle",
+  "titulo": "Tablón de anuncios",
+  "ancho": 150,
+  "alto": 60,
+  "archivo": "assets/juego/minijuegos/muelle.svg"
+ }
+]
