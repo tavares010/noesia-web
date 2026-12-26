@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoesIA: estudia con Nus hasta el examen</title>
+<meta name="description" content="NoesIA es la app de estudio para ESO y Bachillerato: dile a Nus qué examen tienes y te prepara el plan, te explica el tema y te hace repasar a tiempo.">
+<link rel="canonical" href="https://tavares010.github.io/noesia-web/conoce/">
+<meta property="og:url" content="https://tavares010.github.io/noesia-web/conoce/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:title" content="NoesIA: estudia con Nus hasta el examen">
+<meta property="og:description" content="Plan día a día, explicaciones cortas y repasos a tiempo para ESO y Bachillerato.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tavares010.github.io/noesia-web/conoce/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Tipos propios (sin servidores de fuentes): Fredoka para títulos y Nunito para el texto. */
+  @font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url(fuentes/Fredoka-Bold.ttf) format("truetype"); }
+  @font-face { font-family: Nunito; font-weight: 700; font-display: swap; src: url(fuentes/Nunito-Bold.ttf) format("truetype"); }
+  @font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url(fuentes/Nunito-ExtraBold.ttf) format("truetype"); }
+  :root { color-scheme: dark; --noche: #1A1145; --sol: #FFC83D; --canto-sol: #C97F0A; --papel: #FFFBF2; --tinta: #1B1340; --suave: #4A4468; --lila: #5A41C4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--noche); color: #fff; font: 700 17px/1.5 Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .salto { position: absolute; left: -999px; top: 0; background: #fff; color: var(--tinta); padding: 10px 14px; z-index: 10; }
+  .salto:focus { left: 8px; top: 8px; }
+  h1, h2, h3 { font-family: Fredoka, Nunito, system-ui, sans-serif; font-weight: 700; margin: 0; }
+  .ancho { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--sol); color: #2A1600; font: 800 18px Nunito, sans-serif;
+    text-decoration: none; border-radius: 18px; box-shadow: 0 5px 0 var(--canto-sol); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--canto-sol); }
+  .btn.sec { background: var(--lila); color: #fff; box-shadow: 0 5px 0 #24175C; }
+  .btn.peq { min-height: 44px; padding: 0 18px; font-size: 16px; background: #6C4CF5; color: #fff; box-shadow: 0 4px 0 #3E22B8; }
+  /* El cielo de la historia: del amanecer a la noche de la cueva. */
+  .heroe { position: relative; overflow: hidden; background: linear-gradient(#FF9E6B 0, #FF7F92 16%, #B95BD6 34%, #5E3CC4 55%, #2C1D6B 80%, var(--noche) 100%); padding-bottom: 64px; }
+  .heroe::before { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: #FFF3C4; opacity: .9; right: 12%; top: 90px; box-shadow: 0 0 80px 30px rgba(255, 243, 196, .35); }
+  .heroe::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: -1px; height: 90px; background: var(--noche); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  /* En estrecho el sol va detrás de Nus, no del título. */
+  @media (max-width: 859px) { .heroe::before { top: auto; bottom: 170px; right: 12%; width: 120px; height: 120px; } }
+  .barra { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+  .barra img { height: 34px; width: auto; display: block; }
+  .cuerpo { position: relative; z-index: 1; display: grid; gap: 24px; align-items: center; padding-top: 36px; }
+  h1 { font-size: clamp(32px, 6.4vw, 56px); line-height: 1.08; text-shadow: 0 3px 0 rgba(26, 17, 69, .35); }
+  .cuerpo p { font-size: 19px; color: #F2ECFF; margin: 14px 0 24px; max-width: 32em; }
+  .botones { display: flex; flex-wrap: wrap; gap: 14px; }
+  .nus { justify-self: center; width: min(62vw, 280px); height: auto; filter: drop-shadow(0 14px 22px rgba(26, 17, 69, .45)); }
+  @media (prefers-reduced-motion: no-preference) { .nus { animation: flota 3s ease-in-out infinite; } }
+  @keyframes flota { 50% { transform: translateY(-9px); } }
+  main { padding: 28px 0 8px; }
+  h2 { font-size: clamp(26px, 4.6vw, 34px); margin: 36px 0 16px; }
+  .pasos, .mundos { display: grid; gap: 16px; padding: 0; margin: 0; list-style: none; }
+  .pasos { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pasos li { background: var(--papel); color: var(--tinta); border-radius: 26px; padding: 18px 20px 22px; box-shadow: 0 7px 0 #CDBFEF; }
+  .pasos img { display: block; height: 96px; width: auto; margin: 0 0 8px; }
+  .pasos h3 { font-size: 21px; }
+  .pasos p { margin: 4px 0 0; font-size: 16px; color: var(--suave); }
+  .mundos { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .mundos li { position: relative; border-radius: 22px; overflow: hidden; background: var(--lila); box-shadow: 0 5px 0 #24175C; }
+  .mundos img { display: block; width: 100%; height: auto; }
+  .mundos span { display: block; padding: 10px 14px 12px; font: 700 17px Fredoka, Nunito, sans-serif; background: #3A2A86; }
+  .cosas { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .cosas li { background: #2C1D6B; border-radius: 22px; padding: 16px 20px; }
+  .cosas b { font: 700 19px Fredoka, Nunito, sans-serif; display: block; margin-bottom: 2px; }
+  .cosas span { color: #D9D3F5; font-size: 16px; }
+  details { background: #2C1D6B; border-radius: 18px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 800; }
+  details p { margin: 0 0 14px; color: #D9D3F5; }
+  details a { color: #FFE08A; }
+  .nota { color: #D9D3F5; font-size: 15px; }
+  footer { text-align: center; color: #D9D3F5; font-size: 15px; padding: 24px 16px 44px; }
+  footer a { display: inline-block; padding: 12px 8px; font-weight: 800; text-decoration: none; }
+  @media (min-width: 860px) { .cuerpo { grid-template-columns: 1.3fr 1fr; padding-top: 56px; } .nus { width: min(100%, 340px); } }
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="heroe">
+  <div class="ancho">
+    <header class="barra">
+      <img src="../nombre.svg" alt="NoesIA" width="150" height="34">
+      <a class="btn peq" href="../">Abrir la app</a>
+    </header>
+    <div class="cuerpo">
+      <div>
+        <h1>Estudia con Nus: te organiza, te lo explica y te acompaña hasta el examen</h1>
+        <p>NoesIA es una app de estudio para ESO y Bachillerato. Cuéntale a Nus qué examen tienes y te prepara el plan día a día.</p>
+        <div class="botones">
+          <a class="btn" href="../">Abrir la app</a>
+          <a class="btn sec" href="../descargar/">Android (versión de prueba)</a>
+        </div>
+      </div>
+      <img class="nus" src="img/nus.png" alt="Nus, la mascota de NoesIA" width="340" height="340">
+    </div>
+  </div>
+</div>
+<main id="contenido" class="ancho">
+<section aria-labelledby="como">
+  <h2 id="como">Cómo funciona</h2>
+  <ol class="pasos">
+    <li><img src="img/apuntes_subidos.svg" alt="" width="96" height="96"><h3>1. Sube tus apuntes</h3><p>Con una foto, un PDF o pegando el texto. Dile también qué examen tienes.</p></li>
+    <li><img src="img/nus.png" alt="" width="96" height="96"><h3>2. Sube con Nus</h3><p>Cada día, unas preguntas de tus propios apuntes, con explicaciones cortas.</p></li>
+    <li><img src="img/primer_simulacro.svg" alt="" width="96" height="96"><h3>3. Llega al examen</h3><p>Arriba te espera un simulacro para llegar con calma.</p></li>
+  </ol>
+</section>
+<section aria-labelledby="mundos">
+  <h2 id="mundos">Un mundo por asignatura</h2>
+  <ul class="mundos">
+    <li><img src="mundos/historia.svg" alt="" width="348" height="184"><span>Historia</span></li>
+    <li><img src="mundos/mates.svg" alt="" width="348" height="184"><span>Matemáticas</span></li>
+    <li><img src="mundos/lengua.svg" alt="" width="348" height="184"><span>Lengua</span></li>
+    <li><img src="mundos/biologia.svg" alt="" width="348" height="184"><span>Biología</span></li>
+    <li><img src="mundos/ingles.svg" alt="" width="348" height="184"><span>Inglés</span></li>
+    <li><img src="mundos/fisica.svg" alt="" width="348" height="184"><span>Física y Química</span></li>
+  </ul>
+</section>
+<section aria-labelledby="que">
+  <h2 id="que">Qué tiene</h2>
+  <ul class="cosas">
+    <li><b>Un plan hasta el examen</b><span>Con tu horario y sin agobios.</span></li>
+    <li><b>Explicaciones cortas</b><span>Para entender, no para memorizar a ciegas.</span></li>
+    <li><b>Preguntas, pistas y repasos</b><span>Lo que fallas vuelve en el momento justo.</span></li>
+    <li><b>Deberes con foto</b><span>Nus te guía con pistas; la solución, solo después de intentarlo.</span></li>
+    <li><b>Tu clase</b><span>Estudiad juntos y mirad quién lleva la racha (si quieres).</span></li>
+  </ul>
+</section>
+<section aria-labelledby="quien">
+  <h2 id="quien">Para quién</h2>
+  <p>Para alumnos de ESO y Bachillerato de España. Los menores de 14 años marcan que sus padres o tutores saben que usan NoesIA y están de acuerdo, y las familias pueden recibir un informe semanal opcional.</p>
+</section>
+<section aria-labelledby="faq">
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <details><summary>¿Es gratis?</summary><p>Durante la beta no se paga. Después habrá 14 días de prueba y luego será de pago.</p></details>
+  <details><summary>¿Funciona en el móvil?</summary><p>Sí: en el navegador y en Android (versión de prueba). iPhone, más adelante.</p></details>
+  <details><summary>¿Qué hace Nus con mis fotos y apuntes?</summary><p>Los lee para ayudarte y después se borran: solo se guarda el texto. Lo cuenta la <a href="../privacidad/">política de privacidad</a>.</p></details>
+  <details><summary>¿Nus me da las respuestas?</summary><p>No. Te da pistas y te hace pensar. La solución, solo después de intentarlo.</p></details>
+</section>
+<p class="nota"><noscript>Para usar la app necesitas JavaScript activado en el navegador. Esta página funciona sin él.</noscript></p>
+</main>
+<footer>
+  <a href="../privacidad/">Privacidad</a> · <a href="../terminos/">Términos</a> · <a href="../padres/">Para padres</a>
+</footer>
+</body>
+</html>
